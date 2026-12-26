@@ -18,9 +18,13 @@ https://github.com/def-gu/pf2e-v13-backport/releases/latest/download/system.json
 
 The system id stays `pf2e`, so existing worlds keep working and need no changes.
 
-The package carries all 8.4.0 content, 29544 documents in 97 compendiums, on top of the 7.12.2 code base.
+The package carries all 8.7.2 content, 30,483 documents in 100 compendiums, on top of the 7.12.2 code base.
 
 ## Build it yourself
+
+For 7.14.0 use the [release build instructions](docs/feybound-8.7.2.md).
+
+### Legacy content-only pipeline
 
 Edit the paths in `config.sh`, then run the stages.
 
@@ -47,7 +51,7 @@ Verify that you can restore that copy before running `deploy` on a world you car
 
 Babele dictionaries key on the English document name, so a translation built for 8.x works on 7.12.2.
 
-Take the branch built against the same content version. For 8.4.0 that is `master` in [gnuraco/pf2r](https://gitlab.com/gnuraco/pf2r), giving around 90 percent coverage. The same directory carries translations for 83 modules.
+Take the branch built against the same content version. For 8.7.2 use [this snapshot](https://gitlab.com/gnuraco/pf2r/-/tree/dcd0f0ed323e5254f48d0e226d6f3dd3a675ff3a) in [gnuraco/pf2r](https://gitlab.com/gnuraco/pf2r). Keep the v13 module code and update only `data/community`.
 
 ```bash
 ./scripts/sync-translation.sh
@@ -72,6 +76,8 @@ node scripts/port-module.mjs <module-directory>
 Porting rewrites `compatibility` in the manifest and `_stats.coreVersion` in the compendiums. Foundry refuses documents stamped with a core version above its own, which is the most common reason a v14 module appears broken.
 
 ## Updating
+
+For the local 7.13.4 system on Foundry 13.351, follow the [8.7.2 content and translation overlay](docs/feybound-8.7.2.md). It uses the official compiled packs and preserves runtime customizations.
 
 This is a snapshot. Each pf2e release means running the stages again after changing `PF2E_TAG`.
 

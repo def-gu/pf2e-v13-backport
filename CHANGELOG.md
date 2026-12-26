@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.14.0] - 2026-12-26
+
+### Changed
+
+- Update to PF2e 8.7.2 content, including Feybound, Vaultlines and The Dead God's Hand. Keep 70 older documents for existing links.
+- Add a public release build and optional local translation adapters. External modules remain separate.
+
+### Fixed
+
+- Restore the source bonus for Victor's Wreath. Apply the Aura of Despair frightened minimum with Workbench.
+- Support spell area overrides, resolve IWR exceptions, avoid duplicate critical weaknesses and array entries, and correct Trick Magic Item proficiency.
+
+
 ### Added
 
 - `scripts/check-module.mjs`, which resolves every core API reference in a module against the installed Foundry build and reports the core version stamped on its packed documents
@@ -59,7 +72,8 @@ First published package. Installable through the Install System dialog in Foundr
 - Compendium links resolved to ids with the pack from the link honoured, so classes grant their features
 - `_stats.coreVersion` stamped with a v13 version, so Foundry accepts the documents
 
-[Unreleased]: https://github.com/def-gu/pf2e-v13-backport/compare/7.13.1...HEAD
+[Unreleased]: https://github.com/def-gu/pf2e-v13-backport/compare/7.14.0...HEAD
+[7.14.0]: https://github.com/def-gu/pf2e-v13-backport/compare/7.13.4...7.14.0
 [7.13.1]: https://github.com/def-gu/pf2e-v13-backport/compare/7.13.0...7.13.1
 [7.13.0]: https://github.com/def-gu/pf2e-v13-backport/releases/tag/7.13.0
 [7.13.4]: https://github.com/def-gu/pf2e-v13-backport/releases/tag/7.13.4

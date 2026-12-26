@@ -11,7 +11,7 @@ That class of defect — semantically dependent on the v14 code path, invisible 
 
 ## Method
 
-The build now carries **60** backported commits (`b1f5003cf` reverted). Each was
+The 7.13.4 build carried **60** backported commits (`b1f5003cf` reverted). Each was
 classified by the files it touches, and every high-risk commit was scanned for the
 patterns that made `b1f5003cf` dangerous: a `resolveValue` call on something other
 than a rule value, direct `ignored` assignment, DataModel schema changes, v14-only
@@ -31,7 +31,7 @@ Two other commits matched a pattern and were read by hand; both are safe.
 | `8c62342ce` Include spell attack and dc domains for spec | clean by pattern scan |
 | `8d64043ea` Set `ignored` if predicate fails in `StrikeR | safe — sets ignored via ordinary predicate.test(), only on real predicate failure; not the resolveValue path |
 | `5014e1a39` Improve Dice So Nice integration with damage | clean by pattern scan |
-| `4fcd3122c` Fix setting initial value of AuraEffectSchem | clean by pattern scan |
+| `4fcd3122c` Fix setting initial value of AuraEffectSchem | Failed the v13 runtime check. The [8.7.2 overlay](feybound-8.7.2.md) restores the per-effect default. |
 | `b66101b75` Fix runes added to handwraps via item altera | clean by pattern scan |
 | `24d7d34f4` Fix double applied penalties when battle for | clean by pattern scan |
 | `127f53569` Fill in schema definitions for `GrantItemRul | safe — moves fields into the DataModel schema using v13-native field classes only, no v14-only fields |
@@ -57,4 +57,4 @@ diagnostic-module approach used to find that bug is the tool for any future one.
 
 ## If you re-run the backport
 
-Do not re-add `b1f5003cf`. The set of 60 is what ships in 7.13.4 and later.
+Do not re-add `b1f5003cf`. The original 7.13.4 package shipped 60 fixes. Restore the v13 default for `includesSelf` when carrying those changes forward. Verify Victor's Wreath on the source, an ally and an enemy.

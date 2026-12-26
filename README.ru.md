@@ -18,9 +18,13 @@ https://github.com/def-gu/pf2e-v13-backport/releases/latest/download/system.json
 
 Идентификатор системы остаётся `pf2e`, поэтому существующие миры продолжают работать и ничего менять в них не нужно.
 
-В пакете весь контент 8.4.0, это 29544 документа в 97 компендиумах, поверх кодовой базы 7.12.2.
+В пакете весь контент 8.7.2, это 30 483 документа в 100 компендиумах, поверх кодовой базы 7.12.2.
 
 ## Сборка своими руками
+
+Для 7.14.0 используйте [инструкцию сборки релиза](docs/feybound-8.7.2.md).
+
+### Старый способ переноса контента
 
 Отредактируйте пути в `config.sh` и запустите стадии.
 
@@ -47,7 +51,9 @@ sudo ./run.sh deploy
 
 Словари Babele привязаны к английскому названию документа, поэтому перевод, собранный под 8.x, работает на 7.12.2.
 
-Берите ветку, собранную под ту же версию контента. Для 8.4.0 это `master` в [gnuraco/pf2r](https://gitlab.com/gnuraco/pf2r), покрытие около 90 процентов. Там же лежат переводы 83 модулей.
+Для Foundry 13 используйте [pf2e-ru 2.1.4](https://gitlab.com/gnuraco/pf2r/-/releases/2.1.4/downloads/module.json), [Babele 2.9.1](https://gitlab.com/riccisi/foundryvtt-babele/-/jobs/artifacts/2.9.1/raw/module/module.json?job=build), libWrapper и русский интерфейс Foundry. Для контента 8.7.2 скачайте [словарь сообщества](https://gitlab.com/gnuraco/pf2r/-/archive/dcd0f0ed323e5254f48d0e226d6f3dd3a675ff3a/pf2r-dcd0f0ed323e5254f48d0e226d6f3dd3a675ff3a.zip?path=data/community). Закройте Foundry, перенесите папку `Data/modules/pf2e-ru/data/community` в резервную копию и положите на её место папку `community` из архива. Включите модули в мире и выберите русский язык. Перевод частичный.
+
+Для автоматического обновления словарей на Linux есть скрипт.
 
 ```bash
 ./scripts/sync-translation.sh
